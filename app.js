@@ -54,7 +54,18 @@ app.delete("/todos/:id", (req, res) => {
   res.json(deletedTodo);
 });
 
-const PORT = 3001;
+// Health check endpoint (helpful for Railway)
+app.get("/health", (req, res) => {
+  res.json({ status: "OK", message: "Server is running" });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error("Error:", err);
+  res.status(500).json({ error: "Internal Server Error" });
+});
+
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}/`);
+  console.log(`Server running on port ${PORT}`);
 });
